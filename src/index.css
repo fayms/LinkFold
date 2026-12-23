@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+    background-color: #0e1e1b;
+    color: #f4f0e6;
+  }
+}
+
+/* Crisp compositor-only card animations (transform + opacity only) */
+@keyframes card-deal {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes card-snap {
+  0% {
+    transform: scale(0.92);
+  }
+  65% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes card-flip-lock {
+  0% {
+    transform: perspective(600px) rotateX(0deg) scale(1);
+  }
+  45% {
+    transform: perspective(600px) rotateX(-82deg) scale(0.96);
+  }
+  100% {
+    transform: perspective(600px) rotateX(0deg) scale(1);
+  }
+}
+
+@keyframes card-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  45% {
+    transform: translateX(5px);
+  }
+  70% {
+    transform: translateX(-3px);
+  }
+  88% {
+    transform: translateX(2px);
+  }
+}
+
+@keyframes victory-ripple {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes modal-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.anim-deal {
+  animation: card-deal 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anim-snap {
+  animation: card-snap 160ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anim-flip {
+  animation: card-flip-lock 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anim-shake {
+  animation: card-shake 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anim-victory {
+  animation: victory-ripple 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.anim-modal {
+  animation: modal-enter 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Tactile ivory letterpress card bevel */
+.tile-ivory {
+  background-color: #f7f4eb;
+  color: #16211e;
+  box-shadow:
+    0 3px 0 #c5bea9,
+    0 6px 14px rgba(4, 12, 10, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.tile-ivory:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow:
+    0 5px 0 #c5bea9,
+    0 10px 18px rgba(4, 12, 10, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.tile-ivory:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow:
+    0 1px 0 #c5bea9,
+    0 3px 6px rgba(4, 12, 10, 0.3);
+}
+
+.tile-locked {
+  background-color: #196b4d;
+  color: #f7f5ee;
+  box-shadow:
+    0 3px 0 #0e4430,
+    0 6px 14px rgba(4, 12, 10, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.tile-hint-locked {
+  background-color: #215b53;
+  color: #f9e6b3;
+  box-shadow:
+    0 3px 0 #123833,
+    0 6px 14px rgba(4, 12, 10, 0.35),
+    inset 0 1px 0 rgba(217, 155, 38, 0.35);
+}
+
+.tile-misplaced {
+  background-color: #d99b26;
+  color: #171d1b;
+  box-shadow:
+    0 3px 0 #996a12,
+    0 6px 14px rgba(4, 12, 10, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.tile-anchor {
+  background-color: #1d3631;
+  color: #f4e6c4;
+  box-shadow:
+    0 2px 0 #0c1916,
+    inset 0 1px 0 rgba(244, 230, 196, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-deal,
+  .anim-snap,
+  .anim-flip,
+  .anim-shake,
+  .anim-victory,
+  .anim-modal {
+    animation: none !important;
+  }
+  .tile-ivory:hover:not(:disabled),
+  .tile-ivory:active:not(:disabled) {
+    transform: none !important;
+  }
+}

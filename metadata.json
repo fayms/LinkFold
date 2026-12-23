@@ -1,0 +1,6 @@
+{
+  "name": "Linkfold — Daily Word-Chain & Tile-Logic Puzzle",
+  "description": "A daily tabletop word-chain and letterpress tile-logic puzzle with crisp card animations, a three-tier hint system, streak statistics, and spoiler-free result sharing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
